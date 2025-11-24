@@ -1,0 +1,40 @@
+/* CONTENEDOR PRINCIPAL DEL FORMULARIO */
+.form-container {
+  display: flex;                     /* Usamos flexbox para organizar los elementos interna y fácilmente */
+  flex-direction: column;            /* Los elementos hijos se alinean en columna (uno debajo del otro) */
+  align-items: center;               /* Centra los elementos horizontalmente dentro del contenedor */
+  justify-content: center;           /* Centra los elementos verticalmente dentro del contenedor */
+  margin: 50px auto;                 /* 50px arriba y abajo, auto a los lados para centrar horizontalmente */
+  padding: 20px;                     /* Espaciado interno para que el contenido no toque los bordes */
+  border-radius: 8px;                /* Redondea las esquinas del contenedor */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);  /* Sombra suave para efecto de tarjeta elevada */
+  max-width: 400px;                  /* Limita el ancho máximo, ideal para formularios */
+}
+
+/* ESTILO GENERAL PARA LOS INPUTS */
+.form-input {
+  width: 90%;                        /* El input ocupa el 90% del ancho del contenedor */
+  padding: 10px;                     /* Espaciado interno para que el texto no esté pegado a los bordes */
+  margin: 10px 0;                    /* Separación vertical entre los inputs */
+  border: 1px solid #ccc;            /* Borde gris claro clásico */
+  border-radius: 4px;                /* Bordes redondeados del input */
+  box-sizing: border-box;            /* Incluye padding y borde dentro del ancho total */
+}
+
+/* BOTÓN DEL FORMULARIO */
+.form-button {
+  width: 95%;                        /* Un poco más ancho que los inputs para mejor estética */
+  padding: 10px;                     /* Tamaño cómodo al hacer clic */
+  margin: 20px 0;                    /* Separación respecto a los elementos anteriores */
+  background-color: #007bff;         /* Azul estilo Bootstrap */
+  color: white;                      /* Texto blanco para alto contraste */
+  border: none;                      /* Sin borde para un estilo más moderno */
+  border-radius: 4px;                /* Bordes redondeados */
+  cursor: pointer;                   /* Cursor de "mano" al pasar por encima */
+  transition: background-color 0.2s ease-in-out; /* Efecto suave al cambiar el color en hover */
+}
+
+/* EFECTO HOVER PARA EL BOTÓN */
+.form-button:hover {
+  background-color: #0056b3;         /* Azul más oscuro al pasar el ratón (feedback visual) */
+}
