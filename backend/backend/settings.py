@@ -62,6 +62,10 @@ INSTALLED_APPS = [
     'courses', # Added: Aplicación que hemos creado para manejo de los cursos y lecciones.
     'activity', # Added: Aplicación que hemos creado para manejo de la actividad de los usuarios y logger general.
     'payments', # Added: Aplicación que hemos creado para manejo de las transacciones como pagos y devoluciones. 
+    'shipments',
+    'notifications',
+    'howx_agent',
+    'analytics',
     'rest_framework', # Added: Rest-Framework para comunicación con front-end.
     'corsheaders' # Added (Check CORS addition in middleware as well)
 ]

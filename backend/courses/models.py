@@ -61,6 +61,11 @@ class Section(models.Model):
 # ----------------------------------------
 # Lecciones individuales dentro de una sección
 # ----------------------------------------
+class LessonType(models.TextChoices):
+    VIDEO = "video", "Vídeo"
+    QUIZ = "quiz", "Quiz"
+    READING = "reading", "Lectura"
+
 class Lesson(models.Model):
     section = models.ForeignKey(
         Section,
@@ -81,7 +86,11 @@ class Lesson(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     importance_score = models.PositiveIntegerField(default=0)  # Importancia, del 1 al 5 del contenido de la lección.
-    lesson_type = models.CharField(max_length=200)  # Campo para indicar si se trata de teoría, problema, test, etc.
+    lesson_type = models.CharField(
+        max_length=20,
+        choices=LessonType.choices,
+        default=LessonType.VIDEO,  # 🔴 IMPORTANTE: da un default
+    ) # Campo para indicar si se trata de teoría, problema, test, etc.
 
     class Meta:
         ordering = ['order']

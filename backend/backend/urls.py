@@ -31,5 +31,15 @@ urlpatterns = [
     path("api/token/refresh/", TokenRefreshView.as_view(), name ="refresh"), # Para refrescar el token de authentication. 
     path("api-auth/", include("rest_framework.urls")), # Para incluir todas las urls de rest_framework.urls. Estas las necesitamos para que funcione correctamente. 
     path("api/", include("api.urls")), # Si la url contiene "api/"" y no está listada anteriormente, seguimos las indicaciones del urls.py dentro de api folder 
+    
+    # Importaciones de APPs (USAMOS /api/ para indicar que estas rutas corresponden con datos (JSON) y no páginas html:
+    path("api/activity/", include("activity.urls", namespace="activity")), # IMPORTAMOS URLs de ACTIVITY
+    path("api/analytics/", include("analytics.urls", namespace="analytics")), # IMPORTAMOS URLs de ANALYTICS.
+    path("api/courses/", include("courses.urls", namespace="courses")), # IMPORTAMOS URLs de COURSES.
+    path("api/howx_agent/", include("howx_agent.urls", namespace="howx_agent")), # IMPORTAMOS URLs de HOWX_AGENT.
+    path("api/notifications/", include("notifications.urls", namespace="notifications")), # IMPORTAMOS URLs de NOTIFICATIONS.
+    path("api/payments/", include("payments.urls", namespace="payments")), # IMPORTAMOS URLs de PAYMENTS.
+    path("api/products/", include("products.urls", namespace="products")), # IMPORTAMOS URLs de PRODUCTS.
+    path("api/shipments/", include("shipments.urls", namespace="shipments")), # IMPORTAMOS URLs de SHIPMENTS.
     path("api/users/", include("users.urls", namespace="users")), # IMPORTAMOS URLs de USERS.
 ]
