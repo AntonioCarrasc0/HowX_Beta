@@ -19,6 +19,11 @@ DEBUG = os.getenv('DEBUG', 'True') == 'True'
 _railway_domain = os.getenv('RAILWAY_PUBLIC_DOMAIN', '')
 ALLOWED_HOSTS = ['*'] if DEBUG else [_railway_domain, f'www.{_railway_domain}']
 
+CSRF_TRUSTED_ORIGINS = (
+    [f'https://{_railway_domain}', f'https://www.{_railway_domain}']
+    if _railway_domain else []
+)
+
 # ------------------------------------------------------------------ #
 #  APLICACIONES                                                        #
 # ------------------------------------------------------------------ #
