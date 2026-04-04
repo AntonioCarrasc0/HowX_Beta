@@ -85,19 +85,31 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 # de PostgreSQL. Lo usamos si existe; si no, caemos a SQLite en local.
 import dj_database_url
 
-_local_db_url = (
-    f"postgresql://{os.getenv('DB_USER', '')}:{os.getenv('DB_PASSWORD', '')}"
-    f"@{os.getenv('DB_HOST', 'localhost')}:{os.getenv('DB_PORT', '5432')}"
-    f"/{os.getenv('DB_NAME', 'howx_db')}"
-)
+_db_url = os.getenv('DATABASE_URL', '')
 
-DATABASES = {
-    'default': dj_database_url.config(
-        default=_local_db_url,
-        conn_max_age=600,
-        ssl_require=not DEBUG,
-    )
-}
+if _db_url:
+    DATABASES = {
+        'default': dj_database_url.config(
+            default=_db_url,
+            conn_max_age=600,
+            ssl_require=not DEBUG,
+        )
+    }
+else:
+    if not DEBUG:
+        raise RuntimeError(
+            "DATABASE_URL is not set. Add it to the Railway backend service variables."
+        )
+    DATABASES = {
+        'default': {
+            'ENGINE':   'django.db.backends.postgresql',
+            'NAME':     os.getenv('DB_NAME',     'howx_db'),
+            'USER':     os.getenv('DB_USER',     ''),
+            'PASSWORD': os.getenv('DB_PASSWORD', ''),
+            'HOST':     os.getenv('DB_HOST',     'localhost'),
+            'PORT':     os.getenv('DB_PORT',     '5432'),
+        }
+    }
 
 # ------------------------------------------------------------------ #
 #  AUTENTICACIÓN JWT                                                   #
