@@ -1,1 +1,1 @@
-web: echo "=== DB DEBUG: DATABASE_URL length=${#DATABASE_URL} DEBUG=$DEBUG ===" && python manage.py migrate --noinput && gunicorn backend.wsgi --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+web: python manage.py migrate --noinput && gunicorn backend.wsgi --bind 0.0.0.0:$PORT --workers 2 --timeout 120
