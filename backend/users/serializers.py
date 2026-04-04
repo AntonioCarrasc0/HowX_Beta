@@ -35,7 +35,7 @@ class MeSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ["id", "username", "email", "profile", "roles", "dark_mode"]
+        fields = ["id", "username", "email", "is_staff", "profile", "roles", "dark_mode"]
 
     def get_profile(self, user):
         profile = getattr(user, "personalprofile", None)
