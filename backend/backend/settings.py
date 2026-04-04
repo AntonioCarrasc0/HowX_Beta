@@ -83,32 +83,21 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 # ------------------------------------------------------------------ #
 # Railway inyecta DATABASE_URL automáticamente al añadir el plugin
 # de PostgreSQL. Lo usamos si existe; si no, caemos a SQLite en local.
-DATABASE_URL = os.getenv('DATABASE_URL')
+import dj_database_url
 
-if DATABASE_URL:
-    import urllib.parse as urlparse
-    url = urlparse.urlparse(DATABASE_URL)
-    DATABASES = {
-        'default': {
-            'ENGINE':   'django.db.backends.postgresql',
-            'NAME':     url.path[1:],
-            'USER':     url.username,
-            'PASSWORD': url.password,
-            'HOST':     url.hostname,
-            'PORT':     url.port or 5432,
-        }
-    }
-else:
-    DATABASES = {
-        'default': {
-            'ENGINE':   os.getenv('DB_ENGINE',   'django.db.backends.postgresql'),
-            'NAME':     os.getenv('DB_NAME',      'howx_db'),
-            'USER':     os.getenv('DB_USER',      ''),
-            'PASSWORD': os.getenv('DB_PASSWORD',  ''),
-            'HOST':     os.getenv('DB_HOST',      'localhost'),
-            'PORT':     os.getenv('DB_PORT',      '5432'),
-        }
-    }
+_local_db_url = (
+    f"postgresql://{os.getenv('DB_USER', '')}:{os.getenv('DB_PASSWORD', '')}"
+    f"@{os.getenv('DB_HOST', 'localhost')}:{os.getenv('DB_PORT', '5432')}"
+    f"/{os.getenv('DB_NAME', 'howx_db')}"
+)
+
+DATABASES = {
+    'default': dj_database_url.config(
+        default=_local_db_url,
+        conn_max_age=600,
+        ssl_require=not DEBUG,
+    )
+}
 
 # ------------------------------------------------------------------ #
 #  AUTENTICACIÓN JWT                                                   #

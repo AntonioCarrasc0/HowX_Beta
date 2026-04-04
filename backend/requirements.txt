@@ -13,6 +13,7 @@ PyJWT
 # INFRAESTRUCTURA -> Base de datos y configuración.
 psycopg2-binary
 python-dotenv
+dj-database-url
 
 # PRODUCCIÓN -> Servidor WSGI y archivos estáticos.
 gunicorn            # Servidor WSGI para producción (Railway lo usa para arrancar Django)
