@@ -1,6 +1,6 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useParams, useNavigate, Link } from "react-router-dom"
-import { getCourseById } from "../data/mockCourses"
+import api from "../api"
 import "./CourseDetail.css"
 
 const TYPE_ICON = {
@@ -85,9 +85,19 @@ function SectionAccordion({ section, courseId, defaultOpen }) {
 function CourseDetail() {
   const { courseId } = useParams()
   const navigate = useNavigate()
-  const course = getCourseById(courseId)
+  const [course, setCourse]   = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError]     = useState(false)
 
-  if (!course) {
+  useEffect(() => {
+    api.get(`/api/courses/${courseId}/`)
+      .then(res => setCourse(res.data))
+      .catch(() => setError(true))
+      .finally(() => setLoading(false))
+  }, [courseId])
+
+  if (loading) return <div className="course-not-found"><p>Cargando...</p></div>
+  if (error || !course) {
     return (
       <div className="course-not-found">
         <p>Curso no encontrado.</p>
@@ -96,16 +106,13 @@ function CourseDetail() {
     )
   }
 
-  const allLessons = course.sections.flatMap(s => s.lessons)
+  const allLessons     = (course.sections || []).flatMap(s => s.lessons)
   const completedCount = allLessons.filter(l => l.completed).length
-  const totalMinutes = allLessons.reduce((acc, l) => acc + l.duration, 0)
-
-  // Encuentra la primera lección no completada (para "Continuar")
-  const nextLesson = allLessons.find(l => !l.completed) || allLessons[0]
+  const totalMinutes   = allLessons.reduce((acc, l) => acc + (l.duration || 0), 0)
+  const nextLesson     = allLessons.find(l => !l.completed) || allLessons[0]
 
   return (
     <div className="course-detail">
-      {/* Breadcrumb */}
       <nav className="breadcrumb">
         <button className="breadcrumb__back" onClick={() => navigate("/cursos")}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="15 18 9 12 15 6"/></svg>
@@ -116,9 +123,7 @@ function CourseDetail() {
       </nav>
 
       <div className="course-detail__layout">
-        {/* LEFT: Syllabus */}
         <div className="course-detail__main">
-          {/* Course hero */}
           <div className="course-hero" style={{ background: `linear-gradient(135deg, ${course.color}18, ${course.color}30)`, borderColor: `${course.color}30` }}>
             <div className="course-hero__icon" style={{ background: course.color }}>
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -136,7 +141,7 @@ function CourseDetail() {
                 </span>
                 <span>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                  {course.sections.length} módulos
+                  {(course.sections || []).length} módulos
                 </span>
                 <span>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -150,18 +155,15 @@ function CourseDetail() {
             </div>
           </div>
 
-          {/* Sections accordion */}
           <div className="card syllabus">
             <div className="card__header">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" strokeWidth="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
               <h2 className="card__title">Contenido del curso</h2>
-              <span className="syllabus__summary">
-                {completedCount}/{allLessons.length} completadas
-              </span>
+              <span className="syllabus__summary">{completedCount}/{allLessons.length} completadas</span>
             </div>
 
             <div className="sections-list">
-              {course.sections.map((section, idx) => (
+              {(course.sections || []).map((section, idx) => (
                 <SectionAccordion
                   key={section.id}
                   section={section}
@@ -173,10 +175,8 @@ function CourseDetail() {
           </div>
         </div>
 
-        {/* RIGHT: Info card */}
         <div className="course-detail__sidebar">
           <div className="card course-info-card">
-            {/* Progress ring area */}
             <div className="course-info-card__progress">
               <div className="ring-wrap">
                 <svg width="80" height="80" viewBox="0 0 80 80">
@@ -196,19 +196,16 @@ function CourseDetail() {
               </div>
               <div>
                 <p className="course-info-card__progress-title">Tu progreso</p>
-                <p className="course-info-card__progress-sub">
-                  {completedCount} de {allLessons.length} lecciones
-                </p>
+                <p className="course-info-card__progress-sub">{completedCount} de {allLessons.length} lecciones</p>
               </div>
             </div>
 
             <div className="course-info-card__divider" />
 
-            {/* Stats */}
             <ul className="course-info-stats">
               <li>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                <span>{course.sections.length} módulos</span>
+                <span>{(course.sections || []).length} módulos</span>
               </li>
               <li>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -228,7 +225,6 @@ function CourseDetail() {
 
             <div className="course-info-card__divider" />
 
-            {/* CTA */}
             {nextLesson && (
               <button
                 className="course-info-card__cta"
