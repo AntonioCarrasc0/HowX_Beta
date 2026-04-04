@@ -13,6 +13,7 @@ import Schedule from "./pages/Schedule"
 import Inbox from "./pages/Inbox"
 import Forums from "./pages/Forums"
 import Profile from "./pages/Profile"
+import CourseBuilder from "./pages/CourseBuilder"
 
 function Logout() {
   localStorage.clear()
@@ -46,6 +47,7 @@ function App() {
         {/* App routes con Layout */}
         <Route path="/" element={<ProtectedRoute><Layout><Dashboard /></Layout></ProtectedRoute>} />
         <Route path="/cursos" element={<ProtectedRoute><Layout><Courses /></Layout></ProtectedRoute>} />
+        <Route path="/cursos/nuevo" element={<ProtectedRoute><Layout><CourseBuilder /></Layout></ProtectedRoute>} />
         <Route path="/cursos/:courseId" element={<ProtectedRoute><Layout><CourseDetail /></Layout></ProtectedRoute>} />
         <Route path="/planificacion" element={<ProtectedRoute><Layout><Schedule /></Layout></ProtectedRoute>} />
         <Route path="/buzon" element={<ProtectedRoute><Layout><Inbox /></Layout></ProtectedRoute>} />

@@ -1,5 +1,6 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useUser } from "../context/UserContext"
+import api from "../api"
 import "./Dashboard.css"
 
 /* ---- Mini Calendar ---- */
@@ -89,11 +90,20 @@ function Calendar() {
 function Dashboard() {
   const { user } = useUser()
   const username = user?.profile?.full_name || user?.username || "…"
+  const [courses, setCourses] = useState([])
+
+  useEffect(() => {
+    api.get("/api/courses/").then(res => setCourses(res.data)).catch(() => {})
+  }, [])
+
+  const inProgress = courses.filter(c => c.progress > 0 && c.progress < 100).length
+  const completed  = courses.filter(c => c.progress === 100).length
+
   const stats = [
     {
       label: "Cursos por completar",
       sub: "Continúa donde lo dejaste.",
-      value: 0,
+      value: inProgress,
       color: "#4A6CF7",
       bg: "#EEF1FD",
       icon: (
@@ -106,7 +116,7 @@ function Dashboard() {
     {
       label: "Cursos completados",
       sub: "Descarga tus diplomas oficiales.",
-      value: 0,
+      value: completed,
       color: "#22c55e",
       bg: "#DCFCE7",
       icon: (

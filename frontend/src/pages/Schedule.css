@@ -154,3 +154,201 @@
   transition: filter 0.12s;
 }
 .sch-cal__event:hover { filter: brightness(0.9); }
+
+.sch-cal__event-del {
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: inherit;
+  opacity: 0;
+  margin-left: 4px;
+  padding: 0 2px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.sch-cal__event:hover .sch-cal__event-del { opacity: 1; }
+
+/* Clickable cell cursor */
+.sch-cal__cell--clickable { cursor: pointer; }
+
+/* Add button */
+.schedule__add-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  flex-shrink: 0;
+}
+.schedule__add-btn:hover { background: var(--primary-dark); }
+.schedule__add-btn:active { transform: scale(0.97); }
+
+/* Legend */
+.schedule__legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ---- Modal ---- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.modal {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  width: 100%;
+  max-width: 460px;
+  overflow: hidden;
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 0;
+}
+.modal__title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.modal__close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: var(--bg-app);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.modal__close:hover { background: var(--border); color: var(--text-primary); }
+
+.modal__form {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.modal__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.modal__label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.modal__input {
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: var(--font);
+  background: var(--bg-app);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.15s;
+  width: 100%;
+}
+.modal__input:focus { border-color: var(--primary); }
+.modal__textarea { resize: vertical; min-height: 72px; }
+
+/* Type selector */
+.modal__type-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.modal__type-btn {
+  padding: 6px 14px;
+  border-radius: 99px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-app);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.modal__type-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.modal__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+.modal__btn {
+  padding: 9px 20px;
+  border-radius: var(--radius-sm);
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.modal__btn:active { transform: scale(0.97); }
+.modal__btn--cancel {
+  background: var(--bg-app);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border);
+}
+.modal__btn--cancel:hover { color: var(--text-primary); }
+.modal__btn--save {
+  color: #fff;
+  min-width: 130px;
+}
+.modal__btn--save:hover { opacity: 0.88; }
+.modal__btn--save:disabled { opacity: 0.55; cursor: not-allowed; }

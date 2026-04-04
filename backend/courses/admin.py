@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Course, Section, Lesson, CourseResource, Enrollment, LessonProgress
+from .models import Course, Section, Lesson, CourseResource, Enrollment, LessonProgress, ScheduledEvent
 
 
 class SectionInline(admin.TabularInline):
@@ -48,3 +48,10 @@ class LessonProgressAdmin(admin.ModelAdmin):
     list_display  = ('user', 'lesson', 'completed_at')
     list_filter   = ('lesson__section__course',)
     search_fields = ('user__username',)
+
+
+@admin.register(ScheduledEvent)
+class ScheduledEventAdmin(admin.ModelAdmin):
+    list_display  = ('title', 'user', 'date', 'time', 'event_type', 'color')
+    list_filter   = ('event_type', 'date')
+    search_fields = ('title', 'user__username')

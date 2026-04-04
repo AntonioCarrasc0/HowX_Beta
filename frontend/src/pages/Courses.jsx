@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
 import api from "../api"
+import { useUser } from "../context/UserContext"
 import "./Courses.css"
 
 const FILTERS = ["Todos", "En progreso", "Completados", "Sin empezar"]
@@ -80,10 +81,15 @@ function CourseCard({ course }) {
 }
 
 function Courses() {
+  const navigate = useNavigate()
+  const { user }  = useUser()
   const [courses, setCourses] = useState([])
   const [loading, setLoading] = useState(true)
   const [filter, setFilter]   = useState("Todos")
   const [search, setSearch]   = useState("")
+
+  const roles = user?.roles || []
+  const canCreate = roles.includes("admin") || roles.includes("teacher") || user?.is_staff
 
   useEffect(() => {
     api.get("/api/courses/")
@@ -118,6 +124,12 @@ function Courses() {
       </div>
 
       <div className="courses-toolbar">
+        {canCreate && (
+          <button className="courses-add-btn" onClick={() => navigate("/cursos/nuevo")}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Agregar curso
+          </button>
+        )}
         <div className="search-box">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input

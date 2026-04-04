@@ -120,3 +120,41 @@ class LessonProgress(models.Model):
 
     def __str__(self):
         return f"{self.user.username} ✓ {self.lesson.title}"
+
+
+class ScheduledEvent(models.Model):
+    EVENT_TYPE_CHOICES = [
+        ('class',    'Clase'),
+        ('tutoring', 'Tutoría'),
+        ('quiz',     'Quiz'),
+        ('delivery', 'Entrega'),
+        ('other',    'Otro'),
+    ]
+    EVENT_COLORS = {
+        'class':    '#4A6CF7',
+        'tutoring': '#10b981',
+        'quiz':     '#f59e0b',
+        'delivery': '#ef4444',
+        'other':    '#8b5cf6',
+    }
+
+    user        = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='scheduled_events')
+    title       = models.CharField(max_length=200)
+    date        = models.DateField()
+    time        = models.TimeField(null=True, blank=True)
+    event_type  = models.CharField(max_length=20, choices=EVENT_TYPE_CHOICES, default='class')
+    color       = models.CharField(max_length=7, default='#4A6CF7')
+    description = models.TextField(blank=True)
+    created_at  = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['date', 'time']
+
+    def save(self, *args, **kwargs):
+        # Auto-assign color from type unless manually overridden
+        if not self.pk:
+            self.color = self.EVENT_COLORS.get(self.event_type, '#4A6CF7')
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.title} ({self.date})"

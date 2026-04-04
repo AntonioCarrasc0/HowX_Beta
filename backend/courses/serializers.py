@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from django.db.models import Sum
-from .models import Course, Section, Lesson, LessonProgress, Enrollment
+from .models import Course, Section, Lesson, LessonProgress, Enrollment, ScheduledEvent
 
 
 class LessonSerializer(serializers.ModelSerializer):
@@ -68,3 +68,10 @@ class CourseDetailSerializer(CourseListSerializer):
 
     class Meta(CourseListSerializer.Meta):
         fields = CourseListSerializer.Meta.fields + ['sections']
+
+
+class ScheduledEventSerializer(serializers.ModelSerializer):
+    class Meta:
+        model  = ScheduledEvent
+        fields = ['id', 'title', 'date', 'time', 'event_type', 'color', 'description']
+        read_only_fields = ['color']
