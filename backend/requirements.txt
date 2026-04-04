@@ -1,20 +1,25 @@
-# LIBRERIAS CORE DE DJANGO -> Serán la base del framework y soporte interno.  
-Django # Latest Django version. 
-asgiref # ASGI (Asynchronous Server Gateway Interface). Django 3+ lo usa para manejar peticiones asíncronas (WebSockets, async views, etc.).
-sqlparse # Formatea y analiza consultas SQL. Django lo usa internamente en su ORM y en el shell de administración. Mejora el legibility de los migrations y debug queries.
-pytz # Maneja zonas horarias. Django lo usa para convertir fechas a la zona configurada (TIME_ZONE = 'Europe/Madrid'). Importante para registrar correctamente los logs, accesos y clases en horarios locales.
+# LIBRERIAS CORE DE DJANGO -> Serán la base del framework y soporte interno.
+Django
+asgiref
+sqlparse
+pytz
+Pillow
 
 # API REST -> Controlar endpoints, autentificacion y tokens.
-djangorestframework # Para crear APIs RESTful y exponer los modelos como si fueran endpoints (GET, POST, PUT, DELETE). Usa Serializers para convertir objetos Django a JSON
-djangorestframework-simplejwt # Añade autenticación con JSON Web Tokens (JWT) sobre DRF. Nos da endpoints como /api/token/ y /api/token/refresh/. Útil si tu frontend necesita autenticarse sin usar sesiones.
-PyJWT #Librería base para crear y verificar JWTs manualmente. la libreria "djangorestframework-simplejwt" la usa internamente, pero también puedes usarla tú directamente:
+djangorestframework
+djangorestframework-simplejwt
+PyJWT
 
-# INFRAESTRUCTURA -> Base de datos y configurtación.
-psycopg2-binary # Driver de conexión PostgreSQL ↔ Python. Necesario si la base de datos es PostgreSQL. El sufijo “binary” significa que ya viene compilado
-python-dotenv # Carga variables de entorno desde un archivo .env para evitar poner contraseñas o claves API directamente en el código.
+# INFRAESTRUCTURA -> Base de datos y configuración.
+psycopg2-binary
+python-dotenv
+
+# PRODUCCIÓN -> Servidor WSGI y archivos estáticos.
+gunicorn            # Servidor WSGI para producción (Railway lo usa para arrancar Django)
+whitenoise          # Sirve archivos estáticos directamente desde Django sin necesitar Nginx
 
 # FRONTEND BRIDGE -> Permite la conexión entre React y Django.
-django-cors-headers # To fix Cross Origin Request Issue. Necesario cuando tu backend (Django) y frontend (React) están en dominios distintos. Añade las cabeceras HTTP adecuadas para permitir las peticiones.
+django-cors-headers
 
-# Otras librerías: 
-python-dateutil # Librería más usadas y más importante en Python para manejar fechas y tiempos de forma avanzada.
+# Otras librerías:
+python-dateutil

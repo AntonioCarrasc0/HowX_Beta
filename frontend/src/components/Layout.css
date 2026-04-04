@@ -1,0 +1,55 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.layout__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Topbar */
+.layout__topbar {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  background: var(--bg-app);
+  flex-shrink: 0;
+}
+
+.layout__topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+.topbar-btn:hover {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+.topbar-btn--logout:hover {
+  color: #ef4444;
+}
+
+/* Main content area */
+.layout__main {
+  flex: 1;
+  padding: 8px 28px 32px;
+  overflow-y: auto;
+}

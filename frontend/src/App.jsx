@@ -1,48 +1,58 @@
-import React from "react" // Para poder usar JSX (en muchos setups modernos ni siquiera hace falta importarlo, pero no molesta).
-import {BrowserRouter, Routes, Route, Navigate} from "react-router-dom"
-  // BrowserRouter envuelve toda la app y permite usar rutas basadas en la URL del navegador.
-  // Routes: contenedor de todas tus rutas.
-  // Route: define cada ruta individual (path → element).
-  // Navigate: se usa para redirigir a otra ruta (por ejemplo, al hacer logout).
-// Importamos nuestras páginas y el wrapper de seguridad.
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
+import ProtectedRoute from "./components/ProtectedRoute"
+import Layout from "./components/Layout"
+
 import Login from "./pages/Login"
 import Register from "./pages/Register"
 import NotFound from "./pages/NotFound"
-import Home from "./pages/Home"
-import HomePage from "./pages/HomePage"
-import ProtectedRoute from "./components/ProtectedRoute"
+import Dashboard from "./pages/Dashboard"
+import Courses from "./pages/Courses"
+import CourseDetail from "./pages/CourseDetail"
+import LessonPlayer from "./pages/LessonPlayer"
+import Schedule from "./pages/Schedule"
+import Inbox from "./pages/Inbox"
+import Forums from "./pages/Forums"
+import Profile from "./pages/Profile"
 
-// Funcion Logout para cerrar sesion. 
 function Logout() {
-  localStorage.clear() // Eliminamos las variables internas con los tokens. 
-  return <Navigate to = "/login" /> // Redirigimos a la página de Login. 
+  localStorage.clear()
+  return <Navigate to="/login" />
 }
 
-// Función Registro y Logout
 function RegisterAndLogout() {
-  localStorage.clear() // Eliminamos las variables internas con los tokens. 
-  return < Register /> // Redirigimos a la página de registro. 
-  /* Cuando registramos un nuevo user, debemos limpiar el localStorage para evitar
-  enviar por error access tokens de la sesion previa; esto produciría un error. */
+  localStorage.clear()
+  return <Register />
 }
 
-// En la función App definimos la navegación entre los diferentes componentes: 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Auth */}
+        <Route path="/login"    element={<Login />} />
+        <Route path="/logout"   element={<Logout />} />
+        <Route path="/register" element={<RegisterAndLogout />} />
+
+        {/* Lesson player — layout propio (sin sidebar de app) */}
         <Route
-          path = "/"
-          element = {
+          path="/cursos/:courseId/leccion/:lessonId"
+          element={
             <ProtectedRoute>
-              <HomePage /> 
+              <LessonPlayer />
             </ProtectedRoute>
           }
         />
-        <Route path = "/login" element = {<Login />} />
-        <Route path = "/logout" element = {<Logout />} />
-        <Route path = "/register" element = {<RegisterAndLogout />} />
-        <Route path = "*" element = {<NotFound />} />
+
+        {/* App routes con Layout */}
+        <Route path="/" element={<ProtectedRoute><Layout><Dashboard /></Layout></ProtectedRoute>} />
+        <Route path="/cursos" element={<ProtectedRoute><Layout><Courses /></Layout></ProtectedRoute>} />
+        <Route path="/cursos/:courseId" element={<ProtectedRoute><Layout><CourseDetail /></Layout></ProtectedRoute>} />
+        <Route path="/planificacion" element={<ProtectedRoute><Layout><Schedule /></Layout></ProtectedRoute>} />
+        <Route path="/buzon" element={<ProtectedRoute><Layout><Inbox /></Layout></ProtectedRoute>} />
+        <Route path="/foros" element={<ProtectedRoute><Layout><Forums /></Layout></ProtectedRoute>} />
+        <Route path="/perfil" element={<ProtectedRoute><Layout><Profile /></Layout></ProtectedRoute>} />
+
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   )

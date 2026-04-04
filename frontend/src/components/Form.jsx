@@ -46,32 +46,59 @@ function Form({ route, method }) {
         }
     };
 
-    return ( // Renderizamos el JSX que veremos por pantalla: 
-        <form onSubmit={handleSubmit} className="form-container"> 
-        {/* onSubmit={handleSubmit} → cuando pulsas el botón submit o Enter, se llama a esa función. ClassName="form-container" → estilos de tu CSS.*/}
-            <h1>{name}</h1>
-            <input
-                className="form-input"
-                type="text"
-                value={username} 
-                onChange={(e) => setUsername(e.target.value)} 
-                placeholder="Username"
-            />
-            {/*value={username}: el valor del input viene del estado.*/}
-            {/*onChange={(e) => setUsername(e.target.value)}: cada vez que escribes, actualiza username.*/}
-            {/*Ahora hacemos lo mismo que arriba para el nombre, pero ahora para la contraseña*/}
-            <input 
-                className="form-input"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Password"
-            />
-            {loading && <LoadingIndicator />} {/* Añadimos un indicador de carga condicional. Renderiza <LoadingIndicator /> solo si loading es true.*/}
-            <button className="form-button" type="submit"> {/* Botón de envío: type="submit" → al hacer click dispara el onSubmit del <form>.*/}
-                {name}
-            </button>
-        </form>
+    return (
+        <div className="auth-page">
+            <div className="auth-card">
+                <div className="auth-card__logo">HowX</div>
+                <h1 className="auth-card__title">
+                    {method === "login" ? "Iniciar sesión" : "Crear cuenta"}
+                </h1>
+                <p className="auth-card__sub">
+                    {method === "login"
+                        ? "Accede a tu plataforma de aprendizaje."
+                        : "Únete a la comunidad HowX."}
+                </p>
+
+                <form onSubmit={handleSubmit} className="auth-form">
+                    <div className="auth-field">
+                        <label className="auth-label">Usuario</label>
+                        <input
+                            className="auth-input"
+                            type="text"
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}
+                            placeholder="Tu nombre de usuario"
+                            required
+                        />
+                    </div>
+                    <div className="auth-field">
+                        <label className="auth-label">Contraseña</label>
+                        <input
+                            className="auth-input"
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            placeholder="••••••••"
+                            required
+                        />
+                    </div>
+
+                    {loading && <LoadingIndicator />}
+
+                    <button className="auth-btn" type="submit" disabled={loading}>
+                        {method === "login" ? "Entrar" : "Registrarse"}
+                    </button>
+                </form>
+
+                <p className="auth-footer">
+                    {method === "login" ? (
+                        <>¿No tienes cuenta? <a href="/register">Regístrate</a></>
+                    ) : (
+                        <>¿Ya tienes cuenta? <a href="/login">Inicia sesión</a></>
+                    )}
+                </p>
+            </div>
+        </div>
     );
 }
 
