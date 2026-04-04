@@ -84,8 +84,10 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 # Railway inyecta DATABASE_URL automáticamente al añadir el plugin
 # de PostgreSQL. Lo usamos si existe; si no, caemos a SQLite en local.
 import dj_database_url
+import sys
 
 _db_url = os.getenv('DATABASE_URL', '')
+print(f"[HOWX] DATABASE_URL present={bool(_db_url)} len={len(_db_url)} DEBUG={DEBUG}", file=sys.stderr, flush=True)
 
 if _db_url:
     DATABASES = {
@@ -95,6 +97,7 @@ if _db_url:
             ssl_require=not DEBUG,
         )
     }
+    print(f"[HOWX] DB host={DATABASES['default'].get('HOST')} name={DATABASES['default'].get('NAME')}", file=sys.stderr, flush=True)
 else:
     if not DEBUG:
         raise RuntimeError(
